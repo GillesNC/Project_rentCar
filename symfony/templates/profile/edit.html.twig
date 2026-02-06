@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block body %}
+
+    <section class="container my-5 p-5 d-flex flex-column justify-content-center" style="height: 100vh">
+        <h1 class="mb-1 fw-bold text-center">Edit your account {{ user.lastname }}</h1>
+
+        {{ include('profile/_form.html.twig') }}
+
+        <a href="{{ path('profile_show', {'id': user.id}) }}" class="btn btn-outline-secondary w-100 mt-4">Back to profile</a>
+    </section>
+{% endblock %}

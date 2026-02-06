@@ -1,0 +1,51 @@
+<div class="table-responsive">
+    <table class="table table-hover table-borderless">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>Registration</th>
+            <th>Mileage</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Fuel</th>
+            <th>Transmission</th>
+            <th>Seats</th>
+            <th>Available</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        {% for vehicle in vehicles %}
+        <tbody class="table-group-divider">
+        <tr>
+            <td>{{ vehicle.id }}</td>
+            <td>{{ vehicle.brand }}</td>
+            <td>{{ vehicle.model }}</td>
+            <td>{{ vehicle.year }}</td>
+            <td>{{ vehicle.registrationNumber }}</td>
+            <td>{{ vehicle.mileage }}</td>
+            <td>{{ vehicle.pricePerDay }}€</td>
+            <td>{{ vehicle.description }}</td>
+            <td>{{ vehicle.fuelType }}</td>
+            <td>{{ vehicle.transmission }}</td>
+            <td>{{ vehicle.seats }}</td>
+            <td>{{ vehicle.isAvailable }}</td>
+            <td>
+                <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle" type="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">More
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="#">Edit</a>
+                        </li>
+                    </ul>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

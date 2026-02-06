@@ -1,0 +1,10 @@
+body {
+    font-family: 'lato', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.btn {
+    border-radius: 100px;
+    max-width: 250px;
+}

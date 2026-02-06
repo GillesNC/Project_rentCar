@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Search your vehicle!{% endblock %}
+
+{% block body %}
+    <section class="banner bg-dark d-flex justify-content-center mb-5">
+        <h1 class="text-uppercase text-light fw-bold">Search Vehicle</h1>
+    </section>
+
+    <section class="container my-4">
+        <h1 class="text-uppercase fw-bold mb-5">Search Your vehicle</h1>
+        <div class="container mb-5">
+            {{ form_start(form, {'attr': {'data-turbo' : 'false'}}) }}
+                {{ form_widget(form) }}
+            {{ form_end(form) }}
+        </div>
+        <div>
+            {% for vehicle in vehicles %}
+                {% include 'components/_cardVehicle.html.twig' %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="container my-5">
+        {% include 'components/_blocSubscribe.html.twig' %}
+    </section>
+
+    <section class="carousel-item-end">
+        {% include 'components/_carrousel.html.twig' %}
+    </section>
+{% endblock %}

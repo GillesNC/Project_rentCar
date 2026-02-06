@@ -1,0 +1,17 @@
+<div class="col">
+    <div class="card cardVehicle rounded-3">
+        <img src="{{ vehicle.images }}" class="card-img-top" alt="vehicle"/>
+        <div class="card-img-overlay text-white text-center p-4 d-flex flex-column justify-content-between">
+            <div>
+                <h2 class="text-uppercase h5">{{ vehicle.brand }} - {{ vehicle.model }}</h2>
+                <span class="badge text-bg-warning">{{ vehicle.transmission }}</span>
+                <span class="badge text-bg-light">{{ vehicle.year }}</span>
+                <span class="badge text-bg-warning">{{ vehicle.fuelType }}</span>
+            </div>
+            <div>
+                <p class="card-text h5 text-light">{{ vehicle.pricePerDay }}€ / Day</p>
+                <a href="{{ path('detail_vehicle', {'id': vehicle.id}) }}" class="btn btn-primary btn-sm">Discover the car</a>
+            </div>
+        </div>
+    </div>
+</div>

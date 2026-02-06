@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}RentCar{% endblock %}
+
+{% block body %}
+    <section class="hero-section">
+        {% include 'components/_hero.html.twig' %}
+    </section>
+
+    <section class="mb-5 p-5 bg-dark d-flex flex-column align-items-center justify-content-center">
+        <h1 class="h1 text-light text-uppercase">Don't rent a car. Rent THE car.</h1>
+        <p class="text-light">Premium car rental at affordable rates. Worldwide.</p>
+    </section>
+
+    <section class="container my-5">
+        <div class="d-flex align-items-center">
+            <div class="text-right container">
+                <h2 class="text-right mb-4">Business Car Rental Solutions for Every Company Size</h2>
+                <p class="text-right">Join our business car rental program today</p>
+                <div class="text-right mt-4">
+                    <a href="{{ path('public_vehicles') }}" class="btn btn-primary btn-lg">Discover our vehicle</a>
+                </div>
+            </div>
+            <div class="text-left container">
+                <img
+                    src="https://img.sixt.com/1600/dfe29741-8732-4821-9003-83c08beceaff.jpg"
+                    alt="Yu-Gi-Oh Cards" class="img-fluid rounded-3">
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5 bg-dark text-white p-5 rounded">
+        <h2 class="text-center mb-4">Why choose RentCar ?</h2>
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <i class="bi bi-globe-europe-africa h1 mb-3 text-warning"></i>
+                <h4 class="mb-3 text-warning">Global reach</h4>
+                <p>2,000+ SIXT stations in over 105 countries</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="bi bi-car-front-fill h1 mb-3 text-warning"></i>
+                <h4 class="mb-3 text-warning">Distinctive fleet</h4>
+                <p>From high-end convertibles to premium SUVs</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="bi bi-person-fill-check h1 mb-3 text-warning"></i>
+                <h4 class="mb-3 text-warning">Exceptional service</h4>
+                <p>Stress-free, trustworthy, no hidden costs</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5">
+        <h2 class="text-center mb-4">
+            Last vehicles availables
+        </h2>
+        <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+            {% for vehicle in lastVehicles %}
+                {% include 'components/_cardVehicle.html.twig' %}
+            {% endfor %}
+        </div>
+
+        <div class="d-flex justify-content-center">
+            <a href="{{ path('public_vehicles') }}" class="btn btn-primary btn-lg">Discover all vehicles</a>
+        </div>
+    </section>
+
+    <section class="container my-5">
+        {% include 'components/_blocSubscribe.html.twig' %}
+    </section>
+
+    <section class="carousel-item-end">
+        {% include 'components/_carrousel.html.twig' %}
+    </section>
+
+{% endblock %}

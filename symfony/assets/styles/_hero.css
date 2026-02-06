@@ -1,0 +1,6 @@
+.bg-image {
+    background-image: url('https://img.sixt.com/2800/68ca1403-ad7d-4421-a2d7-2ed76213d1ed.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+}

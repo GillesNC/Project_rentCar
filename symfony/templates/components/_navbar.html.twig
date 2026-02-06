@@ -1,0 +1,46 @@
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-modern fixed-top">
+        <div class="container">
+            <a class="navbar-brand logo" href="{{ path('home') }}">
+                <i class="fas fa-code text-primary"></i>
+                RentCar.fr
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav4">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav4">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('public_vehicles') }}">All vehicles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('search') }}">Search your vehicle</a>
+                    </li>
+                    {% if app.user %}
+                        {% if is_granted('ROLE_ADMIN') %}
+                    <li class="nav-item">
+                        <a class="btn btn-warning ms-2 bi bi-person-fill" href="{{ path('admin', {'id': app.user.id}) }}"> {{ app.user.lastname }}</a>
+                    </li>
+                            {% else %}
+                                <li class="nav-item">
+                                    <a class="btn btn-warning ms-2 bi bi-person-fill" href="{{ path('profile_show', {'id': app.user.id}) }}"> {{ app.user.lastname }}</a>
+                                </li>
+                        {% endif %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-danger ms-2" href="{{ path('app_logout') }}">Logout</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-warning ms-2" href="{{ path('app_login') }}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-2" href="{{ path('register') }}">Register</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

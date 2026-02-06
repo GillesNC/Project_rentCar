@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Administrator{% endblock %}
+
+{% block body %}
+    <section class="banner bg-dark d-flex justify-content-center mb-5">
+    </section>
+
+    <section class="admin container mt-4">
+        <div class="mt-4">
+            <div class="container py-5">
+                <div class="row">
+                    <div class="col-12 mb-1">
+                        <div class="text-center">
+                            <div class="position-relative d-inline-block">
+                                <img src="https://randomuser.me/api/portraits/men/40.jpg"
+                                     class="rounded-circle profile-pic" alt="Profile Picture">
+                            </div>
+                            <h2 class="h2 mt-3 mb-2">Dashboard Administrator</h2>
+                            <div class="d-flex justify-content-center gap-2 mb-4">
+                                <a class="btn btn-outline-secondary" href="{{ path('home') }}">Back to home</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card border-1 shadow-sm">
+                            <div class="card-body p-0">
+                                <div class="row g-0">
+                                    <!-- Sidebar -->
+                                    <div class="col-lg-3 border-end">
+                                        <div class="p-4">
+                                            <div class="nav flex-column nav-pills">
+                                                <a class="nav-link active" href="#"><i class="me-2"></i>Personal
+                                                    Info</a>
+                                                <a class="nav-link" href="{{ path('vehicle') }}"><i
+                                                        class="bi bi-car-front me-2"></i>Vehicles Management</a>
+                                                <a class="nav-link" href="#"><i
+                                                        class="bi bi-bookmark-heart-fill me-2"></i>Category
+                                                    Management</a>
+                                                <a class="nav-link" href="#"><i class="bi bi-person-bounding-box me-2"></i>User
+                                                    Management</a>
+                                                <a class="nav-link" href="#"><i class="bi bi-chat-dots-fill me-2"></i>Review
+                                                    Management</a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-9">
+                                        <div class="p-4">
+                                            <div class="mb-4">
+                                                <h5 class="mb-4">Personal Information</h5>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">First Name</label>
+                                                        <input type="text" class="form-control"
+                                                               value="{{ user.firstname }}" disabled>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Last Name</label>
+                                                        <input type="text" class="form-control"
+                                                               value="{{ user.lastname }}" disabled>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Email</label>
+                                                        <input type="email" class="form-control"
+                                                               value="{{ user.email }}" disabled>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label class="form-label">Phone</label>
+                                                        <input type="tel" class="form-control"
+                                                               value="{{ user.phone }}" disabled>
+                                                    </div>
+                                                    <a href="{{ path('admin_edit', {'id': user.id}) }}" class="btn btn-primary w-100 mt-4">Edit</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

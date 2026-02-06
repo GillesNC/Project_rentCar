@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}All vehicles available{% endblock %}
+
+{% block body %}
+    <section class="banner bg-dark d-flex justify-content-center mb-5">
+        <h1 class="text-uppercase text-light fw-bold">Discover all vehicles</h1>
+    </section>
+
+    <section class=" publicVehicles d-flex m-5">
+        <div class="filterVehicle mx-3 p-3 rounded-3">
+            <h3 class="fw-bold">Filter Vehicle</h3>
+            <div>
+                {{ form_start(form, {'attr': {'data-turbo' : 'false'}})  }}
+                {{ form_widget(form) }}
+                {{ form_end(form) }}
+                <a class="btn btn-outline-warning w-100 mt-4" href="{{ path('public_vehicles') }}">Reset</a>
+            </div>
+        </div>
+        {% if publicVehicles is defined %}
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for vehicle in publicVehicles %}
+                {% include 'components/_cardVehicle.html.twig' %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for vehicle in vehicles %}
+                {% include 'components/_cardVehicle.html.twig' %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="carousel-item-end">
+        {% include 'components/_carrousel.html.twig' %}
+    </section>
+{% endblock %}
