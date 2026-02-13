@@ -7,7 +7,7 @@ services:
             - './symfony:/www/symfony'
             - './.docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro'
         ports:
-            - '8080:80'
+            - '8082:80'
 
     php_sf_car:
         container_name: php_sf_car
